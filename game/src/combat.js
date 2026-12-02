@@ -154,12 +154,13 @@ export function hitCat(state, cause) {
 }
 
 export function hitLamp(state, amount, cause) {
-  if (state.mode !== 'playing') return;
+  if (state.mode !== 'playing' || state.lampHitCooldown > 0) return;
+  state.lampHitCooldown = 0.6;
   state.lampHp -= amount;
   state.lampHurtFlash = 0.25;
   state.stormLampTouched = true;
   addScreenShake(state.effects, 4);
-  spawnFloater(state.effects, LAMP_X, LAMP_Y - 170, `LAMP -${amount}`, '#ffb340', 24);
+  spawnFloater(state.effects, LAMP_X + 175, LAMP_Y - 30, `LAMP -${amount}`, '#ffb340', 24);
   if (state.lampHp <= 0) { state.lampHp = 0; endGame(state, cause); }
 }
 

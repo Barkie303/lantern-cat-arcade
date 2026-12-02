@@ -28,7 +28,7 @@ function createFreshGameState(gameSeed) {
     score: 0, finalScore: 0, bestScore: Number(localStorage.getItem(bestKey) ?? 0) || 0,
     kills: 0, grazes: 0, pointBlankKills: 0, bossKills: 0,
     storm: 1, spawner: null, stormLampTouched: false, banner: null,
-    lampHp: LAMP_MAX_HP, lampMaxHp: LAMP_MAX_HP, lampHurtFlash: 0, beamAngle: 0, beamSlowBonus: 0,
+    lampHp: LAMP_MAX_HP, lampMaxHp: LAMP_MAX_HP, lampHurtFlash: 0, lampHitCooldown: 0, beamAngle: 0, beamSlowBonus: 0,
     bankPoints: 0, bankDecayScale: 1, level: 1, xp: 0, ownedUpgrades: [], draft: null,
     enemies: [], projectiles: [], fireflies: [], boss: null, bossSlams: [],
     effects: createEffectsState(), deathCause: '', victory: false, frozenForShot: false,
@@ -84,7 +84,7 @@ function updateCatMovement(dt) {
     cat.y += move.y * cat.speed * dt;
   }
   cat.x = Math.max(40, Math.min(ARENA_WIDTH - 40, cat.x));
-  cat.y = Math.max(300, Math.min(ARENA_HEIGHT - 40, cat.y));
+  cat.y = Math.max(130, Math.min(ARENA_HEIGHT - 40, cat.y));
   if (wantsClawAttack(input)) tryClawAttack(state);
   if (wasPressed(input, 'e')) trySpinAttack(state);
 }
@@ -93,6 +93,7 @@ function updatePlaying(dt) {
   state.time += dt;
   state.beamAngle += dt * 0.55;
   state.lampHurtFlash = Math.max(0, state.lampHurtFlash - dt);
+  state.lampHitCooldown = Math.max(0, state.lampHitCooldown - dt);
   if (state.banner) { state.banner.timer -= dt; if (state.banner.timer <= 0) state.banner = null; }
   updateCatMovement(dt);
   if (state.spawner) updateStormSpawner(state.spawner, state, dt);
@@ -177,9 +178,9 @@ function drawBackground() {
     ctx.stroke();
   }
   // rocky shore under lighthouse
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath(); ctx.ellipse(LAMP_X, 268, 190, 34, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = PALETTE.inkOutline; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#16233f';
+  ctx.beginPath(); ctx.ellipse(LAMP_X, LAMP_Y + 112, 150, 20, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(45,212,191,0.35)'; ctx.lineWidth = 2.5; ctx.stroke();
 }
 
 function drawRain(dt) {

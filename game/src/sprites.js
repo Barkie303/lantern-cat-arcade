@@ -10,7 +10,7 @@ function circlePath(ctx, x, y, r) { return () => ctx.arc(x, y, r, 0, Math.PI * 2
 
 export function drawCatKeeper(ctx, cat, time) {
   const bob = Math.sin(time * 6) * 2;
-  ctx.save(); ctx.translate(cat.x, cat.y + bob);
+  ctx.save(); ctx.translate(cat.x, cat.y + bob); ctx.scale(1.18, 1.18);
   if (cat.invulnerable > 0 && Math.floor(time * 14) % 2 === 0) ctx.globalAlpha = 0.45;
   // tail
   ctx.strokeStyle = PALETTE.inkOutline; ctx.lineWidth = 11; ctx.lineCap = 'round';
@@ -156,7 +156,7 @@ export function drawBossWhale(ctx, boss, time) {
   outlined(ctx, () => { ctx.moveTo(-10, 30); ctx.lineTo(18, 62); ctx.lineTo(38, 32); ctx.closePath(); }, PALETTE.whaleSlate, 5);
   // body
   outlined(ctx, () => ctx.ellipse(0, 0, 110, 52, 0, 0, Math.PI * 2), PALETTE.whaleSlate, 6);
-  outlined(ctx, () => ctx.ellipse(8, 22, 82, 26, 0, 0, Math.PI), '#dbeafe', 4);
+  outlined(ctx, () => ctx.ellipse(10, 28, 66, 18, 0, 0, Math.PI), '#dbeafe', 4);
   // storm cloud crest
   outlined(ctx, circlePath(ctx, -18, -48, 22), '#6d5fa8', 5);
   outlined(ctx, circlePath(ctx, 14, -52, 26), '#7c6cc0', 5);

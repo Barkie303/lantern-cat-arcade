@@ -52,9 +52,9 @@ export function drawGameHud(ctx, state) {
   bar(ctx, 140, ARENA_HEIGHT - 52, 110, 12, 1 - Math.max(0, cat.spinCooldown) / 4.5, '#ffd98a');
   boldText(ctx, `KILLS ${state.kills}  GRAZES ${state.grazes}`, ARENA_WIDTH - 170, ARENA_HEIGHT - 44, 17, '#cbd5e1');
   if (state.banner && state.banner.timer > 0) {
-    panel(ctx, ARENA_WIDTH / 2 - 330, 120, 660, 84);
-    boldText(ctx, state.banner.text, ARENA_WIDTH / 2, 162, 34, PALETTE.lampGlow);
-    if (state.banner.sub) boldText(ctx, state.banner.sub, ARENA_WIDTH / 2, 192, 19, '#e2e8f0');
+    panel(ctx, ARENA_WIDTH / 2 - 330, 648, 660, 80);
+    boldText(ctx, state.banner.text, ARENA_WIDTH / 2, 686, 32, PALETTE.lampGlow);
+    if (state.banner.sub) boldText(ctx, state.banner.sub, ARENA_WIDTH / 2, 714, 18, '#e2e8f0');
   }
   if (state.boss) drawBossBar(ctx, state.boss);
   if (state.mode === 'paused') {
@@ -152,7 +152,7 @@ export function drawBossTelegraph(ctx, boss, slams) {
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,77,109,0.16)';
     ctx.beginPath(); ctx.arc(boss.slamX, boss.slamY, 110, 0, Math.PI * 2); ctx.fill();
-    boldText(ctx, '!', boss.slamX, boss.slamY + 14, 44, '#ff4d6d');
+    boldText(ctx, '!', boss.slamX, boss.slamY - 66, 44, '#ff4d6d');
     ctx.restore();
   }
   for (const s of slams) {

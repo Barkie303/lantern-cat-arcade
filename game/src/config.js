@@ -2,7 +2,7 @@
 export const ARENA_WIDTH = 1280;
 export const ARENA_HEIGHT = 800;
 export const LAMP_X = 640;
-export const LAMP_Y = 150;
+export const LAMP_Y = 215;
 export const LAMP_MAX_HP = 100;
 export const CAT_MAX_HEARTS = 3;
 export const GRAZE_RING_RADIUS = 86;
